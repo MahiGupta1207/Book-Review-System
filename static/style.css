@@ -1,0 +1,391 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #f7f6f1;
+    --surface: #ffffff;
+    --primary: #245c48;
+    --primary-dark: #194332;
+    --text: #252b27;
+    --muted: #777f78;
+    --border: #e7e8e1;
+    --accent: #e8efe9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 28px;
+    line-height: 1.7;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 28px 0 15px;
+}
+
+h3 {
+    font-size: 17px;
+    margin: 15px 0 5px;
+}
+
+p {
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+a {
+    display: inline-block;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 7px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+form {
+    margin: 18px 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 17px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--text);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar nav a {
+    margin: 0;
+}
+
+.navbar .nav-button,
+.primary-link {
+    background: var(--primary);
+    color: white;
+    padding: 10px 17px;
+    border-radius: 8px;
+}
+
+/* Hero */
+.hero {
+    padding: 75px 0 85px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-text {
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+.primary-link {
+    margin-top: 10px;
+}
+
+/* Book collection */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-heading h2 {
+    margin-top: 5px;
+}
+
+.book-count {
+    background: var(--accent);
+    color: var(--primary);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+.search-form input {
+    margin: 0;
+}
+
+.search-form button {
+    min-width: 110px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.book-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.book-cover {
+    min-height: 190px;
+    padding: 25px;
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.book-cover span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.book-cover h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 18px 0 5px;
+}
+
+.book-cover p {
+    font-size: 13px;
+}
+
+.book-info {
+    padding: 18px;
+}
+
+.book-info h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 8px 0 2px;
+}
+
+.genre {
+    display: inline-block;
+    background: var(--bg);
+    color: var(--primary);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+.book-info a {
+    margin-top: 15px;
+}
+
+.empty-state {
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 45px 20px;
+}
+
+.show-all {
+    margin-top: 25px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 65px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Responsive layout */
+@media (max-width: 750px) {
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 500px) {
+    .navbar {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
+
+/* Add Book Page */
+.form-page {
+    max-width: 650px;
+    margin: 55px auto;
+}
+
+.form-page h1 {
+    margin: 10px 0;
+}
+
+.book-form {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-top: 28px;
+}
+
+.book-form label {
+    display: block;
+    margin-top: 12px;
+}
+
+.book-form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.cancel-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .book-form {
+        padding: 20px;
+    }
+}

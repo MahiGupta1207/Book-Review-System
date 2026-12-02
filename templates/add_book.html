@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Book | Book Haven</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">Book Haven<span>.</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="{{ url_for('add_book') }}" class="nav-button">
+                + Add Book
+            </a>
+        </nav>
+    </header>
+
+    <section class="form-page">
+        <p class="eyebrow">GROW YOUR COLLECTION</p>
+        <h1>Add a New Book</h1>
+        <p>Share a book with the Book Haven community.</p>
+
+        <form method="POST" class="book-form">
+
+            <label>Book Title</label>
+            <input type="text" name="title"
+                   placeholder="Enter book title" required>
+
+            <label>Author</label>
+            <input type="text" name="author"
+                   placeholder="Enter author's name" required>
+
+            <label>Genre</label>
+            <input type="text" name="genre"
+                   placeholder="e.g. Fiction, Self-help" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Write a short description..."
+                      required></textarea>
+
+            <button type="submit">Add Book to Collection</button>
+
+            <a href="/" class="cancel-link">Cancel and Go Back</a>
+        </form>
+    </section>
+
+    <footer>
+        <p>Made for readers, by readers. © 2026 Book Haven</p>
+    </footer>
+
+</body>
+</html>

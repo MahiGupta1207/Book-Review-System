@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Haven | Discover Your Next Read</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">Book Haven<span>.</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#books">Explore Books</a>
+            <a href="{{ url_for('add_book') }}" class="nav-button">
+                + Add Book
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
+
+        <h1>Every book opens<br>
+            <span>a new world.</span>
+        </h1>
+
+        <p class="hero-text">
+            Discover stories, share your thoughts, and find your next
+            favourite read.
+        </p>
+
+        <a href="#books" class="primary-link">Explore Collection →</a>
+    </section>
+
+    <section class="library" id="books">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">THE COLLECTION</p>
+                <h2>Explore Books</h2>
+            </div>
+
+            <span class="book-count">{{ books|length }} books</span>
+        </div>
+
+        <form method="GET" action="/" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by book title or author..."
+                value="{{ request.args.get('search', '') }}"
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        {% if books %}
+            <div class="book-grid">
+                {% for book in books %}
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <span>BOOK HAVEN</span>
+                            <h3>{{ book.title }}</h3>
+                            <p>{{ book.author }}</p>
+                        </div>
+
+                        <div class="book-info">
+                            <span class="genre">{{ book.genre }}</span>
+                            <h3>{{ book.title }}</h3>
+                            <p>by {{ book.author }}</p>
+
+                            <a href="{{ url_for('book_details',
+                                                book_id=book._id) }}">
+                                View Details →
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>No books found</h3>
+                <p>Try another search or add a new book to your collection.</p>
+                <a href="{{ url_for('add_book') }}">Add a Book →</a>
+            </div>
+        {% endif %}
+
+        <a href="/" class="show-all">Show all books</a>
+
+    </section>
+
+    <footer>
+        <p>Made for readers, by readers. © 2026 Book Haven</p>
+    </footer>
+
+</body>
+</html>
