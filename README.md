@@ -1,139 +1,163 @@
 # Book Review System
 
-## Project Overview
+A web-based book management and review platform built using **Python Flask and MongoDB Atlas**. Users can explore books, search by title or author, manage book information, and share reviews with ratings.
 
-Book Review System is a web application developed using Python Flask and MongoDB. It allows users to manage books, read book details, and share reviews with ratings.
-
-The project demonstrates NoSQL database concepts, CRUD operations, embedded documents, MongoDB queries, and indexing.
-
-## Technologies Used
-
-- **Python** – Backend programming
-- **Flask** – Web framework
-- **MongoDB Atlas** – NoSQL database
-- **PyMongo** – Python-MongoDB connection
-- **HTML** – Frontend structure
-- **Jinja2** – Dynamic HTML rendering
+This project demonstrates practical implementation of NoSQL database concepts, CRUD operations, embedded documents, database indexing, and Flask–MongoDB integration.
 
 ## Features
 
-1. Add new books.
-2. View book details.
-3. Edit existing books.
-4. Delete books.
-5. Add reviews with ratings.
-6. Calculate average book ratings.
-7. Search books by title or author.
-8. Store reviews as embedded documents in MongoDB.
-9. Create a MongoDB index on the title field.
-10. Insert sample books using seed data.
+- Add, view, edit, and delete books.
+- Search books by title or author.
+- Submit reviews with ratings.
+- Display average book ratings.
+- Store reviews as embedded documents in MongoDB.
+- Create and use a MongoDB index on the title field.
+- Populate the database with sample books and reviews.
+- Responsive and user-friendly interface.
 
-## Database Structure
+## Technologies Used
 
-**Database:** `bookreviews`
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| MongoDB Atlas | Cloud NoSQL database |
+| PyMongo | MongoDB integration |
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive layout |
+| Jinja2 | Dynamic template rendering |
 
+## Database Design
+
+**Database:** `bookreviews`  
 **Collection:** `books`
 
-Each book document contains:
+### Book Document
+
+Each book contains:
 
 - `_id`
 - `title`
 - `author`
 - `genre`
 - `description`
-- `reviews` – An array of embedded review documents.
+- `reviews` – embedded array of review documents
 
-Each review contains:
+### Review Document
+
+Each embedded review contains:
 
 - `reviewer`
 - `rating`
 - `text`
 
+Reviews are embedded within their corresponding book document, allowing book information and associated reviews to be stored together.
+
 ## Project Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/MahiGupta1207/Book-Review-System
+git clone https://github.com/MahiGupta1207/Book-Review-System.git
 cd Book-Review-System
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the environment
+### 3. Activate the Environment
 
-Windows:
+**Windows:**
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure MongoDB
+### 5. Configure MongoDB Atlas
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root directory:
 
 ```env
-MONGO_URI=your_mongodb_connection_string
+MONGO_URI=your_mongodb_atlas_connection_string
 ```
 
-Replace the value with your MongoDB Atlas connection string.
+Replace the placeholder with your MongoDB Atlas connection URI.
 
-### 6. Insert sample data
+**Important:** Never commit your `.env` file or expose your database credentials.
+
+### 6. Populate Sample Data
 
 ```bash
 python seed.py
 ```
 
-### 7. Run the application
+### 7. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open the application at:
+Open the following URL in your browser:
 
-`http://127.0.0.1:5000`
+http://127.0.0.1:5000
 
 ## Project Structure
 
 ```text
-Book Review System/
-│
+Book-Review-System/
 ├── app.py
 ├── db.py
 ├── seed.py
 ├── requirements.txt
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── README.md
 ├── answers.md
-│
 ├── templates/
 │   ├── index.html
 │   ├── add_book.html
 │   ├── book_details.html
 │   └── edit_book.html
-│
 ├── static/
+│   └── style.css
 └── screenshots/
 ```
 
+## Screenshots
+
+Add application screenshots here to demonstrate the interface and functionality.
+
+Recommended screenshots:
+
+- Homepage
+- Search results
+- Add Book form
+- Book details and reviews
+- Edit Book form
+- MongoDB collection with embedded reviews
+
 ## Learning Outcomes
 
-- Understanding MongoDB document-based storage.
-- Performing CRUD operations using PyMongo.
+- Understanding document-oriented NoSQL databases.
+- Implementing CRUD operations using PyMongo.
 - Working with embedded documents and arrays.
-- Using MongoDB operators such as `$or`, `$regex`, `$push`, and `$set`.
-- Understanding MongoDB indexing.
-- Connecting Flask applications with MongoDB Atlas.
+- Applying MongoDB query operators such as `$or` and `$regex`.
+- Updating documents using `$push` and `$set`.
+- Creating and using MongoDB indexes.
+- Integrating Flask applications with MongoDB Atlas.
+- Developing a responsive web interface using HTML and CSS.
+
+## Author
+
+**Mahi Gupta**
+
+GitHub: [MahiGupta1207](https://github.com/MahiGupta1207)
