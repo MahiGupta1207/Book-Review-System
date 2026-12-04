@@ -1,36 +1,64 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Edit Book</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book | Book Haven</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <h1>Edit Book</h1>
+    <header class="navbar">
+        <a href="/" class="logo">Book Haven<span>.</span></a>
 
-    <form method="POST">
+        <nav>
+            <a href="/">Home</a>
+            <a href="{{ url_for('add_book') }}" class="nav-button">
+                + Add Book
+            </a>
+        </nav>
+    </header>
 
-        <label>Book Title:</label>
-        <input type="text" name="title" value="{{ book.title }}" required>
-        <br><br>
+    <section class="form-page">
 
-        <label>Author:</label>
-        <input type="text" name="author" value="{{ book.author }}" required>
-        <br><br>
+        <p class="eyebrow">UPDATE YOUR COLLECTION</p>
+        <h1>Edit Book Details</h1>
+        <p>Make changes to the information about this book.</p>
 
-        <label>Genre:</label>
-        <input type="text" name="genre" value="{{ book.genre }}" required>
-        <br><br>
+        <form method="POST" class="book-form">
 
-        <label>Description:</label>
-        <textarea name="description" required>{{ book.description }}</textarea>
-        <br><br>
+            <label>Book Title</label>
+            <input type="text" name="title"
+                   value="{{ book.title }}" required>
 
-        <button type="submit">Update Book</button>
+            <label>Author</label>
+            <input type="text" name="author"
+                   value="{{ book.author }}" required>
 
-    </form>
+            <label>Genre</label>
+            <input type="text" name="genre"
+                   value="{{ book.genre }}" required>
 
-    <br>
-    <a href="{{ url_for('book_details', book_id=book._id) }}">Back to Details</a>
+            <label>Description</label>
+            <textarea name="description"
+                      required>{{ book.description }}</textarea>
+
+            <button type="submit">Save Changes</button>
+
+            <a href="{{ url_for('book_details', book_id=book._id) }}"
+               class="cancel-link">
+                Cancel and Go Back
+            </a>
+
+        </form>
+    </section>
+
+    <footer>
+        <p>Made for readers, by readers. © 2026 Book Haven</p>
+    </footer>
 
 </body>
 </html>
